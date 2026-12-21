@@ -1,0 +1,19 @@
+# Rust build output
+/target
+
+# makepkg (PKGBUILD) build artifacts
+/pkg/
+/src/target/
+*.pkg.tar*
+*.src.tar*
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# Local secrets, just in case
+.env
+.env.*

@@ -1,0 +1,59 @@
+# ~/.config/greybart/dev.toml — GR3YB4RT DEV panel (ctrl+shift+l)
+#
+# Created automatically on first run with the profiles detected on your
+# machine. The panel edits it for you, but you can also edit it by hand:
+# it reloads live. If it has a syntax error, GR3YB4RT shows a banner and does
+# NOT overwrite it until you fix it.
+
+# Process names the agent monitor recognises.
+agents = ["claude", "codex", "gemini", "aider", "opencode", "ollama", "goose", "cursor-agent"]
+
+# Folders scanned (3 levels deep) for git projects.
+project_roots = ["~/Projects"]
+
+# ── Local AI ─────────────────────────────────────────────────────────────
+# engine: "ollama" | "lmstudio" | "llamacpp" | "custom:<name>"
+[ai]
+engine = "ollama"
+model = "qwen2.5-coder:7b"
+
+# Any OpenAI-compatible server. A non-localhost URL shows a warning: your
+# prompts would leave this machine.
+# [[ai.custom]]
+# name = "vLLM box"
+# url = "http://192.168.1.20:8000"
+# api_key = ""
+
+# ── Profiles ─────────────────────────────────────────────────────────────
+# command is typed at the first prompt (your PATH, aliases and history
+# apply; you get your shell back when it exits). env adds variables,
+# env_unset removes inherited ones. cwd empty = the current folder.
+
+[[profiles]]
+name = "Claude · Personal"
+command = "claude"
+env_unset = ["CLAUDE_CONFIG_DIR"]
+color = "#b46cff"
+icon = "󰚩"
+
+[[profiles]]
+name = "Claude · Work"
+command = "claude"
+color = "#ff8c1a"
+icon = "󰚩"
+[profiles.env]
+CLAUDE_CONFIG_DIR = "~/.claude-work"
+
+# ── Workspaces ───────────────────────────────────────────────────────────
+# A tab layout is a tree: a pane { profile / command / cwd } or a split
+# { split = "right" | "down", ratio, a, b }. cwd is relative to dir.
+# Opening the project from the panel (or ctrl+alt+o) restores it.
+# "Save this tab as workspace" writes one of these for you.
+
+[[workspaces]]
+name = "my-app"
+dir = "~/Projects/my-app"
+
+[[workspaces.tabs]]
+title = "dev"
+layout = { split = "right", ratio = 0.55, a = { profile = "Claude · Personal" }, b = { split = "down", a = { command = "nvim ." }, b = { command = "cargo watch -x check" } } }

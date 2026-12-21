@@ -1,0 +1,19 @@
+name = "Matrix"
+background = "#000a02"
+foreground = "#33ff66"
+cursor = "#00ff41"
+cursor_text = "#000a02"
+selection_background = "#0b4d1e"
+selection_foreground = "#d4ffe0"
+bold = "#8cffa8"
+titlebar = "#001505"
+accent = "#00ff41"
+split_divider = "#0b4d1e"
+search_background = "#0b4d1e"
+search_foreground = "#ffffff"
+search_selected_background = "#00ff41"
+search_selected_foreground = "#000a02"
+palette = [
+  "#001a07", "#ff3b3b", "#00ff41", "#c6ff00", "#00b33c", "#39ff8a", "#00e5a0", "#a8ffbd",
+  "#0d3d1a", "#ff6b6b", "#5dff7f", "#e1ff5c", "#22dd66", "#7dffb0", "#4dffc3", "#eafff0",
+]

@@ -1,0 +1,19 @@
+name = "Ghost Ice"
+background = "#020b12"
+foreground = "#cfefff"
+cursor = "#7fe7ff"
+cursor_text = "#020b12"
+selection_background = "#123a52"
+selection_foreground = "#ffffff"
+bold = "#ffffff"
+titlebar = "#06141f"
+accent = "#7fe7ff"
+split_divider = "#123a52"
+search_background = "#123a52"
+search_foreground = "#ffffff"
+search_selected_background = "#7fe7ff"
+search_selected_foreground = "#020b12"
+palette = [
+  "#0b2233", "#ff6e8a", "#6effc4", "#ffe58a", "#5aa9ff", "#b99cff", "#4fe3ff", "#cfefff",
+  "#24506b", "#ff95aa", "#9effd8", "#fff0b3", "#8cc4ff", "#d2c2ff", "#8ff0ff", "#ffffff",
+]

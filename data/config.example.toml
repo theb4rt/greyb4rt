@@ -1,0 +1,84 @@
+# ╔═══════════════════════════════════════════╗
+# ║          GR3YB4RT — terminal config          ║
+# ║  ctrl+, settings · ctrl+shift+r reload    ║
+# ╚═══════════════════════════════════════════╝
+# Most options can also be changed from Settings (ctrl+,) or the
+# Control Center (ctrl+alt+space); they are saved back to this file.
+
+# ── Language ────────────────────────────────
+language = "en"          # "en" (English) | "es" (Español)
+
+# ── Font ────────────────────────────────────
+font_family = "JetBrainsMono Nerd Font"
+font_size = 13
+
+# ── Theme ───────────────────────────────────
+# Built-in: "Violet Void", "Matrix", "Cyberpunk Neon", "Blood Moon",
+#           "Ghost Ice", "Amber CRT".
+# Custom themes: ~/.config/greybart/themes/*.toml
+theme = "Violet Void"
+
+# ── Transparency ────────────────────────────
+# ctrl+shift+b toggles opaque/transparent, ctrl+alt+= / ctrl+alt+- adjust.
+background_opacity = 0.88
+unfocused_split_opacity = 0.7
+
+# ── Window ──────────────────────────────────
+padding_x = 10
+padding_y = 8
+window_columns = 110
+window_rows = 30
+tabs_at_bottom = true
+
+# ── Cursor ──────────────────────────────────
+cursor_style = "block"   # block | bar | underline
+cursor_blink = true
+
+# ── Shell ───────────────────────────────────
+# shell = "/usr/bin/zsh"            # default: $SHELL
+shell_integration = true            # prompt marks (OSC 133) + cwd (OSC 7)
+inherit_working_directory = false
+notify_on_command_finish = true     # notify when a long command ends unfocused
+notify_after_secs = 10
+
+# ── Mouse / clipboard ───────────────────────
+copy_on_select = true
+right_click_paste = true
+mouse_hide_while_typing = true
+mouse_scroll_multiplier = 3
+confirm_paste_multiline = false
+scrollback_lines = 100000
+bold_is_bright = false
+scrollbar = "auto"                  # "auto" (overlay) | "never"
+
+# Font OpenType features. Ligatures (->, =>, !=) are on by default;
+# "calt=0,liga=0" turns them off. Stylistic sets: "ss01,ss02"…
+font_features = ""
+
+# ── Logo ────────────────────────────────
+# "violet-void" | "matrix" | "green-cyan" | "toxic" | "cyberpunk" |
+# "red-team" | "blue-team" | "amber-crt" | "synthwave" | "theme" (follow theme)
+logo_palette = "violet-void"
+# Also use it as your dock / app icon (~/.local/share/icons; GNOME may need
+# a log out / in to show the change).
+logo_system_icon = false
+
+# ── Session ─────────────────────────────────
+# Reopen windows, tabs, splits and folders from last time (commands are
+# not re-run). ctrl+alt+z reopens the last closed tab.
+restore_session = true
+
+# ── GPU (NVIDIA) ────────────────────────────
+# "auto" | "vulkan" | "ngl" | "gl" | "cairo"  (restart required)
+renderer = "auto"
+
+# ── Quick terminal ──────────────────────────
+# Bind `greybart --quick` to a GNOME shortcut, or run: greybart --install-quick-shortcut
+quick_terminal_height = 0.4
+quick_terminal_autohide = true
+
+# ── Keybindings ─────────────────────────────
+# Ghostty-like syntax. "unbind" disables a default binding.
+[keybinds]
+# "ctrl+shift+y" = "next_theme"
+# "ctrl+t" = "unbind"

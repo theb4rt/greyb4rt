@@ -1,0 +1,19 @@
+name = "Violet Void"
+background = "#07000f"
+foreground = "#c8a0ff"
+cursor = "#cc00ff"
+cursor_text = "#07000f"
+selection_background = "#3d0060"
+selection_foreground = "#ffffff"
+bold = "#ee44ff"
+titlebar = "#0d0020"
+accent = "#cc00ff"
+split_divider = "#3d0060"
+search_background = "#3d0060"
+search_foreground = "#ffffff"
+search_selected_background = "#cc00ff"
+search_selected_foreground = "#07000f"
+palette = [
+  "#1a002e", "#ff2255", "#00ff88", "#f0c000", "#7722ff", "#cc00ff", "#00ccff", "#c8a0ff",
+  "#3d0060", "#ff4477", "#44ffaa", "#ffd700", "#9944ff", "#ee44ff", "#33ddff", "#ffffff",
+]

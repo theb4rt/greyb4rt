@@ -1,0 +1,19 @@
+name = "Amber CRT"
+background = "#0d0700"
+foreground = "#ffb000"
+cursor = "#ffcc33"
+cursor_text = "#0d0700"
+selection_background = "#4d3300"
+selection_foreground = "#fff2cc"
+bold = "#ffd24d"
+titlebar = "#160c00"
+accent = "#ffb000"
+split_divider = "#4d3300"
+search_background = "#4d3300"
+search_foreground = "#fff2cc"
+search_selected_background = "#ffcc33"
+search_selected_foreground = "#0d0700"
+palette = [
+  "#1f1200", "#ff5f1f", "#d4c000", "#ffb000", "#cc7a00", "#ff8c42", "#ffd27f", "#ffcc66",
+  "#4d3300", "#ff8552", "#e6d84d", "#ffc94d", "#e69b33", "#ffaa70", "#ffe2a8", "#fff2cc",
+]

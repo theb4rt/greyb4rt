@@ -1,0 +1,19 @@
+name = "Blood Moon"
+background = "#0c0103"
+foreground = "#f2c4c4"
+cursor = "#ff1a3c"
+cursor_text = "#0c0103"
+selection_background = "#5c0a16"
+selection_foreground = "#ffffff"
+bold = "#ff6b6b"
+titlebar = "#170307"
+accent = "#ff1a3c"
+split_divider = "#5c0a16"
+search_background = "#5c0a16"
+search_foreground = "#ffffff"
+search_selected_background = "#ff1a3c"
+search_selected_foreground = "#0c0103"
+palette = [
+  "#2a050b", "#ff1a3c", "#9be37a", "#ffae42", "#b0304a", "#e0306f", "#ff7a7a", "#f2c4c4",
+  "#5c0a16", "#ff4d66", "#b8f59a", "#ffc875", "#d44a64", "#ff5c95", "#ffa3a3", "#fff0f0",
+]

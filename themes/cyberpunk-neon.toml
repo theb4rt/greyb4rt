@@ -1,0 +1,19 @@
+name = "Cyberpunk Neon"
+background = "#0a0518"
+foreground = "#e0e6ff"
+cursor = "#ff00e6"
+cursor_text = "#0a0518"
+selection_background = "#3b1a6b"
+selection_foreground = "#ffffff"
+bold = "#00fff0"
+titlebar = "#120828"
+accent = "#ff00e6"
+split_divider = "#3b1a6b"
+search_background = "#3b1a6b"
+search_foreground = "#ffffff"
+search_selected_background = "#00fff0"
+search_selected_foreground = "#0a0518"
+palette = [
+  "#1b0f33", "#ff2a6d", "#05ffa1", "#fcee0c", "#2d7bff", "#ff00e6", "#00fff0", "#d1d7ff",
+  "#4b3a75", "#ff5c8d", "#5bffc4", "#fff56b", "#6aa2ff", "#ff5cf0", "#7afff8", "#ffffff",
+]
