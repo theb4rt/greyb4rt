@@ -1,8 +1,8 @@
 //! Panes and split trees.
 //!
-//! A tab's content is a `gtk::Box` (the "tab root", CSS class `greybart-tab-root`)
+//! A tab's content is a `gtk::Box` (the "tab root", CSS class `greyb4rt-tab-root`)
 //! holding either one pane or a tree of `gtk::Paned`. A pane is a
-//! `gtk::Overlay` (class `greybart-pane`) whose child is a `TerminalWidget` and
+//! `gtk::Overlay` (class `greyb4rt-pane`) whose child is a `TerminalWidget` and
 //! whose overlay is that terminal's search bar.
 
 use gtk::prelude::*;
@@ -11,8 +11,8 @@ use gtk::{glib, graphene};
 use crate::keybinds::Dir;
 use crate::terminal::{LaunchOptions, SearchUi, TerminalWidget};
 
-pub const ROOT_CLASS: &str = "greybart-tab-root";
-pub const PANE_CLASS: &str = "greybart-pane";
+pub const ROOT_CLASS: &str = "greyb4rt-tab-root";
+pub const PANE_CLASS: &str = "greyb4rt-pane";
 
 /// Create a pane (overlay + terminal + search bar).
 pub fn new_pane(launch: LaunchOptions) -> (gtk::Overlay, TerminalWidget) {
@@ -24,7 +24,7 @@ pub fn new_pane(launch: LaunchOptions) -> (gtk::Overlay, TerminalWidget) {
     crate::dev::profiles::decorate_pane(&overlay, &deco);
 
     let scrollbar = gtk::Scrollbar::new(gtk::Orientation::Vertical, Some(&term.scroll_adjustment()));
-    scrollbar.add_css_class("greybart-scrollbar");
+    scrollbar.add_css_class("greyb4rt-scrollbar");
     scrollbar.set_halign(gtk::Align::End);
     scrollbar.set_valign(gtk::Align::Fill);
     overlay.add_overlay(&scrollbar);
@@ -42,7 +42,7 @@ pub fn new_pane(launch: LaunchOptions) -> (gtk::Overlay, TerminalWidget) {
         b.add_css_class("flat");
     }
     let bar = gtk::Box::new(gtk::Orientation::Horizontal, 2);
-    bar.add_css_class("greybart-search");
+    bar.add_css_class("greyb4rt-search");
     bar.append(&entry);
     bar.append(&count);
     bar.append(&prev);

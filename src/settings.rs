@@ -523,7 +523,7 @@ fn advanced_page(cfg: &Config, parent: &gtk::Widget) -> adw::PreferencesPage {
     ));
     let install = adw::ActionRow::builder()
         .title(tr("Install GNOME shortcut (Ctrl+`)"))
-        .subtitle(tr("Runs `greybart --quick` from anywhere"))
+        .subtitle(tr("Runs `greyb4rt --quick` from anywhere"))
         .build();
     let btn = gtk::Button::with_label(tr("Install"));
     btn.set_valign(gtk::Align::Center);

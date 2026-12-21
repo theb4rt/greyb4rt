@@ -15,7 +15,7 @@ font_size = 13
 # ── Theme ───────────────────────────────────
 # Built-in: "Violet Void", "Matrix", "Cyberpunk Neon", "Blood Moon",
 #           "Ghost Ice", "Amber CRT".
-# Custom themes: ~/.config/greybart/themes/*.toml
+# Custom themes: ~/.config/greyb4rt/themes/*.toml
 theme = "Violet Void"
 
 # ── Transparency ────────────────────────────
@@ -73,7 +73,7 @@ restore_session = true
 renderer = "auto"
 
 # ── Quick terminal ──────────────────────────
-# Bind `greybart --quick` to a GNOME shortcut, or run: greybart --install-quick-shortcut
+# Bind `greyb4rt --quick` to a GNOME shortcut, or run: greyb4rt --install-quick-shortcut
 quick_terminal_height = 0.4
 quick_terminal_autohide = true
 

@@ -3,23 +3,23 @@ Name=GR3YB4RT
 GenericName=Terminal
 Comment=GPU-accelerated terminal emulator for GNOME and Wayland
 Comment[es]=Emulador de terminal acelerado por GPU para GNOME y Wayland
-Exec=greybart
-Icon=dev.b4rt.Greybart
+Exec=greyb4rt
+Icon=dev.b4rt.Greyb4rt
 Terminal=false
 Type=Application
 Categories=System;TerminalEmulator;
 Keywords=shell;prompt;command;commandline;console;
 StartupNotify=true
-StartupWMClass=dev.b4rt.Greybart
+StartupWMClass=dev.b4rt.Greyb4rt
 DBusActivatable=false
 Actions=new-window;quick;
 
 [Desktop Action new-window]
 Name=New Window
 Name[es]=Nueva ventana
-Exec=greybart
+Exec=greyb4rt
 
 [Desktop Action quick]
 Name=Quick Terminal
 Name[es]=Terminal rápida
-Exec=greybart --quick
+Exec=greyb4rt --quick

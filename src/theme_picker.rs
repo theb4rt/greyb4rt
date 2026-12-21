@@ -99,7 +99,7 @@ pub fn show(parent: &impl IsA<gtk::Widget>) {
     scroller.set_margin_bottom(12);
 
     let hint = gtk::Label::new(Some(crate::i18n::tr(
-        "Custom themes: ~/.config/greybart/themes/*.toml · ctrl+alt+] / ctrl+alt+[ to switch",
+        "Custom themes: ~/.config/greyb4rt/themes/*.toml · ctrl+alt+] / ctrl+alt+[ to switch",
     )));
     hint.add_css_class("dim-label");
     hint.add_css_class("caption");

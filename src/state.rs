@@ -130,46 +130,46 @@ impl State {
         let tb = t.titlebar;
         let css = format!(
             r#"
-window.greybart, window.greybart.background {{
+window.greyb4rt, window.greyb4rt.background {{
   background: transparent;
   color: {fg};
 }}
-window.greybart .greybart-chrome,
-window.greybart .greybart-chrome:backdrop,
-window.greybart headerbar,
-window.greybart headerbar:backdrop,
-window.greybart:backdrop headerbar,
-window.greybart:backdrop .greybart-chrome {{
+window.greyb4rt .greyb4rt-chrome,
+window.greyb4rt .greyb4rt-chrome:backdrop,
+window.greyb4rt headerbar,
+window.greyb4rt headerbar:backdrop,
+window.greyb4rt:backdrop headerbar,
+window.greyb4rt:backdrop .greyb4rt-chrome {{
   background: rgba({r},{g},{b},{ca});
   color: {fg};
   box-shadow: none;
   filter: none;
   opacity: 1;
 }}
-window.greybart tabbar tab:selected {{
+window.greyb4rt tabbar tab:selected {{
   background: alpha({accent}, 0.22);
 }}
-window.greybart tabbar tab:selected label {{ color: {fg}; }}
-window.greybart tabbar tab {{ color: alpha({fg}, 0.7); }}
-window.greybart paned > separator {{
+window.greyb4rt tabbar tab:selected label {{ color: {fg}; }}
+window.greyb4rt tabbar tab {{ color: alpha({fg}, 0.7); }}
+window.greyb4rt paned > separator {{
   background: {div};
   min-width: 1px;
   min-height: 1px;
 }}
-window.greybart .greybart-search {{
+window.greyb4rt .greyb4rt-search {{
   background: rgba({r},{g},{b},0.95);
   border: 1px solid {accent};
   border-radius: 8px;
   padding: 4px;
   margin: 8px;
 }}
-window.greybart .greybart-search entry {{ color: {fg}; }}
-window.greybart .greybart-search .match-count {{ color: alpha({fg}, 0.7); margin: 0 6px; }}
-window.greybart.quick {{ border-radius: 0; }}
-.greybart-theme-swatch {{ border-radius: 3px; min-width: 14px; min-height: 14px; }}
+window.greyb4rt .greyb4rt-search entry {{ color: {fg}; }}
+window.greyb4rt .greyb4rt-search .match-count {{ color: alpha({fg}, 0.7); margin: 0 6px; }}
+window.greyb4rt.quick {{ border-radius: 0; }}
+.greyb4rt-theme-swatch {{ border-radius: 3px; min-width: 14px; min-height: 14px; }}
 
 /* ── Command pill (header center) ── */
-window.greybart .greybart-command-pill {{
+window.greyb4rt .greyb4rt-command-pill {{
   border-radius: 999px;
   padding: 2px 14px;
   min-height: 30px;
@@ -178,20 +178,20 @@ window.greybart .greybart-command-pill {{
   box-shadow: inset 0 0 12px alpha({accent}, 0.06);
   transition: all 150ms ease;
 }}
-window.greybart .greybart-command-pill:hover {{
+window.greyb4rt .greyb4rt-command-pill:hover {{
   background: alpha({accent}, 0.14);
   border-color: alpha({accent}, 0.7);
   box-shadow: 0 0 14px alpha({accent}, 0.35), inset 0 0 12px alpha({accent}, 0.12);
 }}
-window.greybart .greybart-command-pill .title {{ font-weight: 700; font-size: 10pt; }}
-window.greybart .greybart-command-pill .subtitle {{ font-size: 8pt; opacity: 0.6; }}
-window.greybart .greybart-pill-glyph {{
+window.greyb4rt .greyb4rt-command-pill .title {{ font-weight: 700; font-size: 10pt; }}
+window.greyb4rt .greyb4rt-command-pill .subtitle {{ font-size: 8pt; opacity: 0.6; }}
+window.greyb4rt .greyb4rt-pill-glyph {{
   color: {accent};
   font-family: "{font}";
   font-size: 12pt;
   text-shadow: 0 0 8px alpha({accent}, 0.8);
 }}
-window.greybart .greybart-pill-kbd {{
+window.greyb4rt .greyb4rt-pill-kbd {{
   font-family: "{font}";
   font-size: 8pt;
   padding: 1px 6px;
@@ -199,26 +199,26 @@ window.greybart .greybart-pill-kbd {{
   background: alpha({fg}, 0.08);
   color: alpha({fg}, 0.6);
 }}
-window.greybart .greybart-header-btn {{
+window.greyb4rt .greyb4rt-header-btn {{
   border-radius: 10px;
   min-width: 34px;
   min-height: 30px;
 }}
-window.greybart .greybart-header-btn:hover {{
+window.greyb4rt .greyb4rt-header-btn:hover {{
   background: alpha({accent}, 0.18);
   color: {accent};
 }}
-@keyframes greybart-pulse {{
+@keyframes greyb4rt-pulse {{
   from {{ text-shadow: 0 0 4px alpha({accent}, 0.55), 0 0 10px alpha({accent}, 0.25); }}
   to   {{ text-shadow: 0 0 8px alpha({accent}, 1.0), 0 0 20px alpha({accent}, 0.6); }}
 }}
-window.greybart .greybart-cc-button > button {{
+window.greyb4rt .greyb4rt-cc-button > button {{
   padding: 0 9px;
   border-radius: 10px;
   border: 1px solid alpha({accent}, 0.35);
   background: alpha({accent}, 0.08);
 }}
-window.greybart .greybart-monogram {{
+window.greyb4rt .greyb4rt-monogram {{
   font-family: "{font}";
   font-weight: 900;
   font-size: 11pt;
@@ -226,23 +226,23 @@ window.greybart .greybart-monogram {{
   color: {accent};
   text-shadow: 0 0 6px alpha({accent}, 0.7);
 }}
-window.greybart .greybart-cc-button > button:hover .greybart-monogram,
-window.greybart .greybart-cc-button > button:checked .greybart-monogram {{
-  animation: greybart-pulse 900ms ease-in-out infinite alternate;
+window.greyb4rt .greyb4rt-cc-button > button:hover .greyb4rt-monogram,
+window.greyb4rt .greyb4rt-cc-button > button:checked .greyb4rt-monogram {{
+  animation: greyb4rt-pulse 900ms ease-in-out infinite alternate;
 }}
-window.greybart .greybart-cc-button > button:hover {{
+window.greyb4rt .greyb4rt-cc-button > button:hover {{
   background: alpha({accent}, 0.18);
   border-color: {accent};
   box-shadow: 0 0 12px alpha({accent}, 0.45);
 }}
-window.greybart .greybart-cc-button > button:checked {{
+window.greyb4rt .greyb4rt-cc-button > button:checked {{
   background: alpha({accent}, 0.25);
   color: {accent};
   box-shadow: 0 0 12px alpha({accent}, 0.45);
 }}
 
 /* ── Control Center ── */
-popover.greybart-cc > contents, .greybart-cc-debug {{
+popover.greyb4rt-cc > contents, .greyb4rt-cc-debug {{
   background: rgba({r},{g},{b},0.97);
   border: 1px solid alpha({accent}, 0.35);
   border-radius: 18px;
@@ -250,7 +250,7 @@ popover.greybart-cc > contents, .greybart-cc-debug {{
   padding: 0;
   color: {fg};
 }}
-.greybart-cc-brand {{
+.greyb4rt-cc-brand {{
   font-family: "{font}";
   font-weight: 900;
   font-size: 18pt;
@@ -258,7 +258,7 @@ popover.greybart-cc > contents, .greybart-cc-debug {{
   color: {accent};
   text-shadow: 0 0 10px alpha({accent}, 0.7), 0 0 22px alpha({accent}, 0.35);
 }}
-.greybart-cc-section {{
+.greyb4rt-cc-section {{
   font-family: "{font}";
   font-size: 8pt;
   font-weight: 800;
@@ -266,47 +266,47 @@ popover.greybart-cc > contents, .greybart-cc-debug {{
   color: alpha({fg}, 0.55);
   margin-top: 2px;
 }}
-.greybart-tile {{
+.greyb4rt-tile {{
   border-radius: 14px;
   padding: 9px 6px;
   background: alpha({fg}, 0.05);
   border: 1px solid alpha({fg}, 0.06);
   transition: all 120ms ease;
 }}
-.greybart-tile:hover {{
+.greyb4rt-tile:hover {{
   background: alpha({accent}, 0.18);
   border-color: alpha({accent}, 0.6);
   box-shadow: 0 0 14px alpha({accent}, 0.3);
   color: {accent};
 }}
-.greybart-cc-card {{
+.greyb4rt-cc-card {{
   border-radius: 14px;
   padding: 12px 14px;
   background: alpha({fg}, 0.04);
   border: 1px solid alpha({fg}, 0.06);
 }}
-.greybart-cc-card scale trough highlight {{ background: {accent}; }}
-.greybart-cc-card switch:checked {{ background: {accent}; }}
-.greybart-theme-card {{
+.greyb4rt-cc-card scale trough highlight {{ background: {accent}; }}
+.greyb4rt-cc-card switch:checked {{ background: {accent}; }}
+.greyb4rt-theme-card {{
   border-radius: 12px;
   padding: 6px;
   background: alpha({fg}, 0.04);
   border: 2px solid transparent;
 }}
-.greybart-theme-card:hover {{ border-color: alpha({accent}, 0.45); }}
-.greybart-theme-card.selected {{
+.greyb4rt-theme-card:hover {{ border-color: alpha({accent}, 0.45); }}
+.greyb4rt-theme-card.selected {{
   border-color: {accent};
   box-shadow: 0 0 12px alpha({accent}, 0.45);
 }}
-.greybart-cc-foot {{
+.greyb4rt-cc-foot {{
   border-radius: 10px;
   min-height: 34px;
   background: alpha({fg}, 0.05);
 }}
-.greybart-cc-foot:hover {{ background: alpha({accent}, 0.2); color: {accent}; }}
-.greybart-dev toggle-group > toggle:checked,
-popover.greybart-cc toggle-group > toggle:checked,
-.greybart-cc-debug toggle-group > toggle:checked {{
+.greyb4rt-cc-foot:hover {{ background: alpha({accent}, 0.2); color: {accent}; }}
+.greyb4rt-dev toggle-group > toggle:checked,
+popover.greyb4rt-cc toggle-group > toggle:checked,
+.greyb4rt-cc-debug toggle-group > toggle:checked {{
   background: {accent};
   color: {bg};
   font-weight: 800;
@@ -314,40 +314,40 @@ popover.greybart-cc toggle-group > toggle:checked,
 }}
 
 /* ── Dialogs (settings, theme picker, about) follow the theme ── */
-window.greybart dialog sheet,
-window.greybart dialog floating-sheet {{
+window.greyb4rt dialog sheet,
+window.greyb4rt dialog floating-sheet {{
   background: rgba({r},{g},{b},0.98);
   color: {fg};
   border: 1px solid alpha({accent}, 0.3);
   box-shadow: 0 16px 48px rgba(0,0,0,0.6), 0 0 24px alpha({accent}, 0.15);
 }}
-window.greybart dialog .boxed-list,
-window.greybart dialog preferencesgroup .boxed-list {{
+window.greyb4rt dialog .boxed-list,
+window.greyb4rt dialog preferencesgroup .boxed-list {{
   background: alpha({fg}, 0.045);
   border: 1px solid alpha({fg}, 0.06);
   border-radius: 14px;
   box-shadow: none;
 }}
-window.greybart dialog row:hover {{ background: alpha({accent}, 0.08); }}
-window.greybart dialog switch:checked,
-window.greybart dialog checkbutton check:checked {{ background: {accent}; }}
-window.greybart dialog viewswitcher button:checked,
-window.greybart dialog viewswitcherbar button:checked {{
+window.greyb4rt dialog row:hover {{ background: alpha({accent}, 0.08); }}
+window.greyb4rt dialog switch:checked,
+window.greyb4rt dialog checkbutton check:checked {{ background: {accent}; }}
+window.greyb4rt dialog viewswitcher button:checked,
+window.greyb4rt dialog viewswitcherbar button:checked {{
   background: alpha({accent}, 0.22);
   color: {accent};
 }}
-window.greybart dialog .suggested-action {{ background: {accent}; color: {bg}; }}
-window.greybart dialog spinbutton button:hover {{ background: alpha({accent}, 0.25); }}
+window.greyb4rt dialog .suggested-action {{ background: {accent}; color: {bg}; }}
+window.greyb4rt dialog spinbutton button:hover {{ background: alpha({accent}, 0.25); }}
 
 /* ── Overlay scrollbar ── */
-.greybart-scrollbar {{
+.greyb4rt-scrollbar {{
   background: transparent;
   opacity: 0;
   transition: opacity 250ms ease;
   margin: 2px;
 }}
-.greybart-scrollbar.active, .greybart-scrollbar:hover {{ opacity: 1; }}
-.greybart-scrollbar slider {{
+.greyb4rt-scrollbar.active, .greyb4rt-scrollbar:hover {{ opacity: 1; }}
+.greyb4rt-scrollbar slider {{
   margin: 0;
   min-height: 24px;
   min-width: 6px;
@@ -355,34 +355,34 @@ window.greybart dialog spinbutton button:hover {{ background: alpha({accent}, 0.
   background: alpha({accent}, 0.55);
   border: none;
 }}
-.greybart-scrollbar:hover slider {{ min-width: 9px; background: alpha({accent}, 0.8); }}
+.greyb4rt-scrollbar:hover slider {{ min-width: 9px; background: alpha({accent}, 0.8); }}
 
 /* ── DEV panel ── */
-window.greybart .greybart-dev-button {{
+window.greyb4rt .greyb4rt-dev-button {{
   padding: 0 8px;
   border-radius: 10px;
   border: 1px solid alpha({accent}, 0.35);
   background: alpha({accent}, 0.08);
 }}
-window.greybart .greybart-dev-button:hover {{
+window.greyb4rt .greyb4rt-dev-button:hover {{
   background: alpha({accent}, 0.18);
   border-color: {accent};
   box-shadow: 0 0 12px alpha({accent}, 0.45);
 }}
-window.greybart .greybart-dev-button:hover .greybart-monogram,
-window.greybart .greybart-dev-button:checked .greybart-monogram {{
-  animation: greybart-pulse 900ms ease-in-out infinite alternate;
+window.greyb4rt .greyb4rt-dev-button:hover .greyb4rt-monogram,
+window.greyb4rt .greyb4rt-dev-button:checked .greyb4rt-monogram {{
+  animation: greyb4rt-pulse 900ms ease-in-out infinite alternate;
 }}
-window.greybart .greybart-dev-button:checked {{
+window.greyb4rt .greyb4rt-dev-button:checked {{
   background: alpha({accent}, 0.25);
   box-shadow: 0 0 12px alpha({accent}, 0.45);
 }}
-.greybart-dev {{
+.greyb4rt-dev {{
   background: rgba({r},{g},{b},0.97);
   border-left: 1px solid alpha({accent}, 0.3);
   color: {fg};
 }}
-.greybart-dev-brand {{
+.greyb4rt-dev-brand {{
   font-family: "{font}";
   font-weight: 900;
   font-size: 13pt;
@@ -390,40 +390,40 @@ window.greybart .greybart-dev-button:checked {{
   color: {accent};
   text-shadow: 0 0 10px alpha({accent}, 0.7);
 }}
-.greybart-dev viewswitcher button:checked {{ background: alpha({accent}, 0.22); color: {accent}; }}
-.greybart-dev-card {{
+.greyb4rt-dev viewswitcher button:checked {{ background: alpha({accent}, 0.22); color: {accent}; }}
+.greyb4rt-dev-card {{
   border-radius: 14px;
   padding: 10px 12px;
   background: alpha({fg}, 0.045);
   border: 1px solid alpha({fg}, 0.07);
 }}
-.greybart-dev-card.selected {{ border-color: {accent}; box-shadow: 0 0 10px alpha({accent}, 0.35); }}
-button.greybart-dev-card:hover {{ border-color: alpha({accent}, 0.6); background: alpha({accent}, 0.1); }}
-.greybart-dev-title {{ font-weight: 700; }}
-.greybart-dev-sub {{ font-size: 9pt; color: alpha({fg}, 0.6); }}
-.greybart-dev-chip, .greybart-dev-action {{
+.greyb4rt-dev-card.selected {{ border-color: {accent}; box-shadow: 0 0 10px alpha({accent}, 0.35); }}
+button.greyb4rt-dev-card:hover {{ border-color: alpha({accent}, 0.6); background: alpha({accent}, 0.1); }}
+.greyb4rt-dev-title {{ font-weight: 700; }}
+.greyb4rt-dev-sub {{ font-size: 9pt; color: alpha({fg}, 0.6); }}
+.greyb4rt-dev-chip, .greyb4rt-dev-action {{
   border-radius: 10px;
   background: alpha({fg}, 0.06);
   padding: 4px 8px;
 }}
-.greybart-dev-chip:hover, .greybart-dev-action:hover {{ background: alpha({accent}, 0.2); color: {accent}; }}
-.greybart-dev-action {{ min-height: 34px; font-weight: 700; }}
-.greybart-dev-toggle {{
+.greyb4rt-dev-chip:hover, .greyb4rt-dev-action:hover {{ background: alpha({accent}, 0.2); color: {accent}; }}
+.greyb4rt-dev-action {{ min-height: 34px; font-weight: 700; }}
+.greyb4rt-dev-toggle {{
   border-radius: 999px;
   padding: 1px 10px;
   font-size: 9pt;
   background: alpha({fg}, 0.05);
 }}
-.greybart-dev-toggle:checked {{ background: alpha({accent}, 0.3); color: {accent}; }}
-.greybart-agent-needs {{ color: {accent}; text-shadow: 0 0 8px {accent}; font-size: 13pt; }}
-.greybart-online {{ color: #2bd97c; text-shadow: 0 0 6px #2bd97c; }}
-.greybart-offline {{ color: alpha({fg}, 0.3); }}
-.greybart-warn {{ color: #ffb347; font-size: 9pt; }}
-.greybart-bubble {{ border-radius: 12px; padding: 8px 10px; }}
-.greybart-bubble-user {{ background: alpha({accent}, 0.16); margin-left: 24px; }}
-.greybart-bubble-assistant {{ background: alpha({fg}, 0.05); margin-right: 12px; }}
-.greybart-bubble-system {{ background: alpha(#ffb347, 0.12); }}
-.greybart-code {{
+.greyb4rt-dev-toggle:checked {{ background: alpha({accent}, 0.3); color: {accent}; }}
+.greyb4rt-agent-needs {{ color: {accent}; text-shadow: 0 0 8px {accent}; font-size: 13pt; }}
+.greyb4rt-online {{ color: #2bd97c; text-shadow: 0 0 6px #2bd97c; }}
+.greyb4rt-offline {{ color: alpha({fg}, 0.3); }}
+.greyb4rt-warn {{ color: #ffb347; font-size: 9pt; }}
+.greyb4rt-bubble {{ border-radius: 12px; padding: 8px 10px; }}
+.greyb4rt-bubble-user {{ background: alpha({accent}, 0.16); margin-left: 24px; }}
+.greyb4rt-bubble-assistant {{ background: alpha({fg}, 0.05); margin-right: 12px; }}
+.greyb4rt-bubble-system {{ background: alpha(#ffb347, 0.12); }}
+.greyb4rt-code {{
   font-family: "{font}";
   font-size: 10pt;
   padding: 6px 8px;
@@ -433,24 +433,24 @@ button.greybart-dev-card:hover {{ border-color: alpha({accent}, 0.6); background
 }}
 
 /* ── Command palette ── */
-dialog.greybart-palette sheet, dialog.greybart-palette floating-sheet {{
+dialog.greyb4rt-palette sheet, dialog.greyb4rt-palette floating-sheet {{
   background: rgba({r},{g},{b},0.98);
   border: 1px solid alpha({accent}, 0.4);
   border-radius: 18px;
   box-shadow: 0 16px 48px rgba(0,0,0,0.65), 0 0 28px alpha({accent}, 0.2);
 }}
-.greybart-palette-entry {{
+.greyb4rt-palette-entry {{
   min-height: 42px;
   font-size: 13pt;
   border-radius: 12px;
   background: alpha({fg}, 0.06);
 }}
-.greybart-palette-entry:focus-within {{
+.greyb4rt-palette-entry:focus-within {{
   box-shadow: 0 0 0 2px alpha({accent}, 0.8), 0 0 14px alpha({accent}, 0.3);
 }}
-.greybart-palette-list {{ background: transparent; }}
-.greybart-palette-list row {{ border-radius: 10px; margin: 1px 0; }}
-.greybart-palette-list row:selected {{
+.greyb4rt-palette-list {{ background: transparent; }}
+.greyb4rt-palette-list row {{ border-radius: 10px; margin: 1px 0; }}
+.greyb4rt-palette-list row:selected {{
   background: alpha({accent}, 0.22);
   box-shadow: inset 3px 0 0 {accent};
 }}

@@ -145,7 +145,7 @@ pub fn header_texture() -> Option<gdk::Texture> {
 
 // ── System (dock) icon ───────────────────────────────────────────────────
 
-const USER_ICON_MARK: &str = "<!-- greybart: user-selected logo -->";
+const USER_ICON_MARK: &str = "<!-- greyb4rt: user-selected logo -->";
 
 fn user_icon_path() -> std::path::PathBuf {
     glib::user_data_dir()
@@ -197,8 +197,8 @@ fn touch_icon_dir() {
 mod tests {
     use super::*;
 
-    const ICON: &str = "data/icons/hicolor/scalable/apps/dev.b4rt.Greybart.svg";
-    const SYMBOLIC: &str = "data/icons/hicolor/symbolic/apps/dev.b4rt.Greybart-symbolic.svg";
+    const ICON: &str = "data/icons/hicolor/scalable/apps/dev.b4rt.Greyb4rt.svg";
+    const SYMBOLIC: &str = "data/icons/hicolor/symbolic/apps/dev.b4rt.Greyb4rt-symbolic.svg";
 
     #[test]
     fn palettes_and_theme_mapping() {

@@ -223,8 +223,8 @@ const ES: &[(&str, &str)] = &[
     ("Apply", "Aplicar"),
     ("background {} · text {}", "fondo {} · texto {}"),
     (
-        "Custom themes: ~/.config/greybart/themes/*.toml · ctrl+alt+] / ctrl+alt+[ to switch",
-        "Temas propios: ~/.config/greybart/themes/*.toml · ctrl+alt+] / ctrl+alt+[ para cambiar",
+        "Custom themes: ~/.config/greyb4rt/themes/*.toml · ctrl+alt+] / ctrl+alt+[ to switch",
+        "Temas propios: ~/.config/greyb4rt/themes/*.toml · ctrl+alt+] / ctrl+alt+[ para cambiar",
     ),
     // About
     (
@@ -277,7 +277,7 @@ const ES: &[(&str, &str)] = &[
     ("Quick terminal height (%)", "Altura de la quick terminal (%)"),
     ("Hide when focus is lost", "Ocultar al perder el foco"),
     ("Install GNOME shortcut (Ctrl+`)", "Instalar atajo de GNOME (Ctrl+`)"),
-    ("Runs `greybart --quick` from anywhere", "Ejecuta `greybart --quick` desde cualquier sitio"),
+    ("Runs `greyb4rt --quick` from anywhere", "Ejecuta `greyb4rt --quick` desde cualquier sitio"),
     ("Install", "Instalar"),
     ("Config file", "Archivo de config"),
     ("Open", "Abrir"),

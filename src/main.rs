@@ -29,23 +29,23 @@ use crate::config::Config;
 use crate::terminal::LaunchOptions;
 use crate::window::Window;
 
-pub const APP_ID: &str = "dev.b4rt.Greybart";
+pub const APP_ID: &str = "dev.b4rt.Greyb4rt";
 
 const HELP: &str = "\
 GR3YB4RT — a hacker terminal written in Rust
 
-Usage: greybart [options] [-e command args...]
+Usage: greyb4rt [options] [-e command args...]
 
   -e, --command CMD...         Run CMD instead of the shell (takes the remaining arguments)
   -d, --working-directory DIR  Starting directory
       --quick                  Show/hide the quick terminal
       --install-quick-shortcut [SHORTCUT]
                                Register a global GNOME shortcut (default <Control>grave)
-                               that runs `greybart --quick`
+                               that runs `greyb4rt --quick`
   -v, --version                Show the version
   -h, --help                   Show this help
 
-Config: ~/.config/greybart/config.toml (created on first launch)
+Config: ~/.config/greyb4rt/config.toml (created on first launch)
 ";
 
 #[derive(Debug, Default, PartialEq)]
@@ -114,7 +114,7 @@ fn main() -> glib::ExitCode {
         _ => {}
     }
     if let Err(e) = parse_args(&args[1..]) {
-        eprintln!("greybart: {e}");
+        eprintln!("greyb4rt: {e}");
         return glib::ExitCode::FAILURE;
     }
 
@@ -126,7 +126,7 @@ fn main() -> glib::ExitCode {
     }
 
     let mut flags = gio::ApplicationFlags::HANDLES_COMMAND_LINE;
-    if std::env::var_os("GREYBART_DEBUG_SNAPSHOT").is_some() {
+    if std::env::var_os("GREYB4RT_DEBUG_SNAPSHOT").is_some() {
         // Test runs must never talk to the user's running instance.
         flags |= gio::ApplicationFlags::NON_UNIQUE;
     }
@@ -165,7 +165,7 @@ fn main() -> glib::ExitCode {
         let cli = match parse_args(&args) {
             Ok(c) => c,
             Err(e) => {
-                eprintln!("greybart: {e}");
+                eprintln!("greyb4rt: {e}");
                 return glib::ExitCode::FAILURE;
             }
         };
@@ -181,8 +181,8 @@ fn main() -> glib::ExitCode {
         };
         // First window of the app, no explicit command/folder: restore the
         // last session (debug snapshot runs start clean unless asked).
-        let debug_clean = std::env::var_os("GREYBART_DEBUG_SNAPSHOT").is_some()
-            && std::env::var_os("GREYBART_DEBUG_RESTORE").is_none();
+        let debug_clean = std::env::var_os("GREYB4RT_DEBUG_SNAPSHOT").is_some()
+            && std::env::var_os("GREYB4RT_DEBUG_RESTORE").is_none();
         let restored = if plain && !debug_clean && window::all_windows().is_empty() {
             session::restore(app)
         } else {
@@ -206,12 +206,12 @@ fn main() -> glib::ExitCode {
     app.run()
 }
 
-/// Development aid: `GREYBART_DEBUG_INPUT` is typed into the first terminal
-/// after 2s, `GREYBART_DEBUG_SNAPSHOT=/path.png` saves a PNG of the window
-/// after `GREYBART_DEBUG_DELAY` ms (default 5000), then the app quits.
+/// Development aid: `GREYB4RT_DEBUG_INPUT` is typed into the first terminal
+/// after 2s, `GREYB4RT_DEBUG_SNAPSHOT=/path.png` saves a PNG of the window
+/// after `GREYB4RT_DEBUG_DELAY` ms (default 5000), then the app quits.
 fn debug_snapshot(app: &adw::Application, w: &std::rc::Rc<Window>) {
     use std::time::Duration;
-    if let Ok(input) = std::env::var("GREYBART_DEBUG_INPUT") {
+    if let Ok(input) = std::env::var("GREYB4RT_DEBUG_INPUT") {
         let w2 = w.clone();
         glib::timeout_add_local_once(Duration::from_millis(2000), move || {
             if let Some(t) = w2.current_terminal() {
@@ -219,13 +219,13 @@ fn debug_snapshot(app: &adw::Application, w: &std::rc::Rc<Window>) {
             }
         });
     }
-    if let Ok(actions) = std::env::var("GREYBART_DEBUG_ACTIONS") {
+    if let Ok(actions) = std::env::var("GREYB4RT_DEBUG_ACTIONS") {
         let w2 = w.clone();
         glib::timeout_add_local_once(Duration::from_millis(1200), move || {
             run_debug_actions(w2, actions.split(';').map(String::from).collect());
         });
     }
-    if let Ok(q) = std::env::var("GREYBART_DEBUG_SEARCH") {
+    if let Ok(q) = std::env::var("GREYB4RT_DEBUG_SEARCH") {
         let w2 = w.clone();
         glib::timeout_add_local_once(Duration::from_millis(3500), move || {
             if let Some(t) = w2.current_terminal() {
@@ -234,18 +234,18 @@ fn debug_snapshot(app: &adw::Application, w: &std::rc::Rc<Window>) {
             }
         });
     }
-    let Ok(path) = std::env::var("GREYBART_DEBUG_SNAPSHOT") else { return };
-    if std::env::var("GREYBART_DEBUG_TARGET").as_deref() == Ok("cc-window") {
+    let Ok(path) = std::env::var("GREYB4RT_DEBUG_SNAPSHOT") else { return };
+    if std::env::var("GREYB4RT_DEBUG_TARGET").as_deref() == Ok("cc-window") {
         // Popovers can't open without real input on Wayland: render the
         // Control Center content inside a plain window instead.
         let pop = control_center::build(w);
         let content = pop.child().expect("cc content");
         pop.set_child(None::<&gtk::Widget>);
         let frame = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        frame.add_css_class("greybart-cc-debug");
+        frame.add_css_class("greyb4rt-cc-debug");
         frame.append(&content);
         let dw = gtk::Window::new();
-        dw.add_css_class("greybart");
+        dw.add_css_class("greyb4rt");
         dw.set_child(Some(&frame));
         dw.present();
         let app = app.clone();
@@ -266,17 +266,17 @@ fn debug_snapshot(app: &adw::Application, w: &std::rc::Rc<Window>) {
     if let Some(s) = gtk::Settings::default() {
         s.set_gtk_enable_animations(false);
     }
-    let delay = std::env::var("GREYBART_DEBUG_DELAY").ok().and_then(|d| d.parse().ok()).unwrap_or(5000);
+    let delay = std::env::var("GREYB4RT_DEBUG_DELAY").ok().and_then(|d| d.parse().ok()).unwrap_or(5000);
     let w2 = w.clone();
     let app = app.clone();
     glib::timeout_add_local_once(Duration::from_millis(delay), move || {
         let win = &w2.win;
-        let target: gtk::Widget = if std::env::var("GREYBART_DEBUG_TARGET").as_deref() == Ok("popover") {
+        let target: gtk::Widget = if std::env::var("GREYB4RT_DEBUG_TARGET").as_deref() == Ok("popover") {
             w2.popover_content().unwrap_or_else(|| win.clone().upcast())
         } else {
             win.clone().upcast()
         };
-        if std::env::var("GREYBART_DEBUG_TARGET").as_deref() == Ok("cc-window") {
+        if std::env::var("GREYB4RT_DEBUG_TARGET").as_deref() == Ok("cc-window") {
             return;
         }
         let (width, height) = (target.width(), target.height());

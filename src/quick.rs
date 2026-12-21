@@ -2,9 +2,9 @@
 //!
 //! GNOME/Mutter has no layer-shell, so a Wayland client cannot place itself
 //! at the top edge. The quick terminal is a wide, undecorated window that is
-//! toggled by `greybart --quick` (routed to the running instance over D-Bus)
+//! toggled by `greyb4rt --quick` (routed to the running instance over D-Bus)
 //! and hides itself when it loses focus. `--install-quick-shortcut`
-//! registers a GNOME custom keybinding that runs `greybart --quick`.
+//! registers a GNOME custom keybinding that runs `greyb4rt --quick`.
 
 use adw::prelude::*;
 use anyhow::{Context, Result, bail};
@@ -39,15 +39,15 @@ pub fn toggle(app: &adw::Application) {
 
 const MEDIA_KEYS: &str = "org.gnome.settings-daemon.plugins.media-keys";
 const CUSTOM: &str = "org.gnome.settings-daemon.plugins.media-keys.custom-keybinding";
-const PATH: &str = "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/greybart-quick/";
+const PATH: &str = "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/greyb4rt-quick/";
 
-/// Register `<Control>grave` → `greybart --quick` as a GNOME custom shortcut.
+/// Register `<Control>grave` → `greyb4rt --quick` as a GNOME custom shortcut.
 pub fn install_gnome_shortcut(binding: &str) -> Result<()> {
     let source = gio::SettingsSchemaSource::default().context("no GSettings schemas")?;
     if source.lookup(MEDIA_KEYS, true).is_none() || source.lookup(CUSTOM, true).is_none() {
         bail!("GNOME settings-daemon schemas not found (is this GNOME?)");
     }
-    let exe = std::env::current_exe().context("cannot locate greybart binary")?;
+    let exe = std::env::current_exe().context("cannot locate greyb4rt binary")?;
     let command = format!("{} --quick", exe.display());
 
     let media = gio::Settings::new(MEDIA_KEYS);

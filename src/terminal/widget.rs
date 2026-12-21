@@ -107,12 +107,12 @@ mod imp {
 
     #[glib::object_subclass]
     impl ObjectSubclass for TerminalWidget {
-        const NAME: &'static str = "GreybartTerminal";
+        const NAME: &'static str = "Greyb4rtTerminal";
         type Type = super::TerminalWidget;
         type ParentType = gtk::Widget;
 
         fn class_init(klass: &mut Self::Class) {
-            klass.set_css_name("greybart-terminal");
+            klass.set_css_name("greyb4rt-terminal");
             klass.set_accessible_role(gtk::AccessibleRole::Terminal);
         }
     }

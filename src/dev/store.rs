@@ -1,4 +1,4 @@
-//! `~/.config/greybart/dev.toml`: profiles, AI engines, projects and workspaces.
+//! `~/.config/greyb4rt/dev.toml`: profiles, AI engines, projects and workspaces.
 //!
 //! Unlike `config.toml` (hand-edited, rewritten line by line), this file is
 //! owned by the DEV panel and serialized whole.

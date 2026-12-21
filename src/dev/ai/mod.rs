@@ -72,7 +72,7 @@ fn engines_view(win: &Rc<Window>) -> gtk::Widget {
     let root = gtk::Box::new(gtk::Orientation::Vertical, 8);
     let gpu = gtk::Label::new(None);
     gpu.set_xalign(0.0);
-    gpu.add_css_class("greybart-dev-sub");
+    gpu.add_css_class("greyb4rt-dev-sub");
     let list = gtk::Box::new(gtk::Orientation::Vertical, 8);
     let refresh = gtk::Button::from_icon_name("view-refresh-symbolic");
     refresh.add_css_class("flat");
@@ -83,7 +83,7 @@ fn engines_view(win: &Rc<Window>) -> gtk::Widget {
     head.append(&refresh);
 
     let add = gtk::Button::with_label(tr("Add endpoint"));
-    add.add_css_class("greybart-dev-action");
+    add.add_css_class("greyb4rt-dev-action");
 
     root.append(&head);
     root.append(&super::scrolled(&list));
@@ -146,7 +146,7 @@ fn engines_view(win: &Rc<Window>) -> gtk::Widget {
 
 fn engine_card(win: &Rc<Window>, e: &Engine, s: &Status) -> gtk::Widget {
     let card = gtk::Box::new(gtk::Orientation::Vertical, 6);
-    card.add_css_class("greybart-dev-card");
+    card.add_css_class("greyb4rt-dev-card");
     let active = store::get().ai;
     let is_active_engine = active.engine == e.id;
     if is_active_engine && s.online {
@@ -155,9 +155,9 @@ fn engine_card(win: &Rc<Window>, e: &Engine, s: &Status) -> gtk::Widget {
 
     let head = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     let dot = gtk::Label::new(Some("●"));
-    dot.add_css_class(if s.online { "greybart-online" } else { "greybart-offline" });
+    dot.add_css_class(if s.online { "greyb4rt-online" } else { "greyb4rt-offline" });
     let title = gtk::Label::new(Some(&e.name));
-    title.add_css_class("greybart-dev-title");
+    title.add_css_class("greyb4rt-dev-title");
     title.set_xalign(0.0);
     title.set_hexpand(true);
     let meta = gtk::Label::new(Some(&match (&s.version, s.online) {
@@ -165,7 +165,7 @@ fn engine_card(win: &Rc<Window>, e: &Engine, s: &Status) -> gtk::Widget {
         (None, true) => tr("online").to_string(),
         _ => tr("offline").to_string(),
     }));
-    meta.add_css_class("greybart-dev-sub");
+    meta.add_css_class("greyb4rt-dev-sub");
     head.append(&dot);
     head.append(&title);
     head.append(&meta);
@@ -183,20 +183,20 @@ fn engine_card(win: &Rc<Window>, e: &Engine, s: &Status) -> gtk::Widget {
 
     let url = gtk::Label::new(Some(&e.base));
     url.set_xalign(0.0);
-    url.add_css_class("greybart-dev-sub");
+    url.add_css_class("greyb4rt-dev-sub");
     card.append(&url);
     if !e.is_local() {
         let warn = gtk::Label::new(Some(tr("⚠ Not local: prompts leave this machine")));
         warn.set_xalign(0.0);
         warn.set_wrap(true);
-        warn.add_css_class("greybart-warn");
+        warn.add_css_class("greyb4rt-warn");
         card.append(&warn);
     }
     if let Some(err) = &s.error {
         let l = gtk::Label::new(Some(err));
         l.set_xalign(0.0);
         l.set_wrap(true);
-        l.add_css_class("greybart-warn");
+        l.add_css_class("greyb4rt-warn");
         card.append(&l);
     }
 
@@ -206,7 +206,7 @@ fn engine_card(win: &Rc<Window>, e: &Engine, s: &Status) -> gtk::Widget {
                 let installed = super::profiles::find_in_path("ollama").is_some();
                 if installed {
                     let b = gtk::Button::with_label(tr("Start Ollama"));
-                    b.add_css_class("greybart-dev-chip");
+                    b.add_css_class("greyb4rt-dev-chip");
                     let w = Rc::downgrade(win);
                     b.connect_clicked(move |b| {
                         b.set_sensitive(false);
@@ -306,7 +306,7 @@ fn hint(text: &str) -> gtk::Label {
     l.set_xalign(0.0);
     l.set_wrap(true);
     l.set_selectable(true);
-    l.add_css_class("greybart-dev-sub");
+    l.add_css_class("greyb4rt-dev-sub");
     l
 }
 

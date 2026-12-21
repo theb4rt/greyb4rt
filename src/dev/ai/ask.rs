@@ -124,7 +124,7 @@ impl Chat {
         let root = gtk::Box::new(gtk::Orientation::Vertical, 8);
         let header = gtk::Label::new(None);
         header.set_xalign(0.0);
-        header.add_css_class("greybart-dev-sub");
+        header.add_css_class("greyb4rt-dev-sub");
         header.set_ellipsize(gtk::pango::EllipsizeMode::End);
         let clear = gtk::Button::from_icon_name("edit-clear-all-symbolic");
         clear.add_css_class("flat");
@@ -144,16 +144,16 @@ impl Chat {
         let quick = gtk::Box::new(gtk::Orientation::Horizontal, 6);
         quick.set_homogeneous(true);
         let explain = gtk::Button::with_label(tr("Explain last"));
-        explain.add_css_class("greybart-dev-chip");
+        explain.add_css_class("greyb4rt-dev-chip");
         let cmd = gtk::Button::with_label(tr("Text → command"));
-        cmd.add_css_class("greybart-dev-chip");
+        cmd.add_css_class("greyb4rt-dev-chip");
         quick.append(&explain);
         quick.append(&cmd);
 
         let chips = gtk::Box::new(gtk::Orientation::Horizontal, 6);
         let chip = |label: &str, tip: &str| {
             let b = gtk::ToggleButton::with_label(label);
-            b.add_css_class("greybart-dev-toggle");
+            b.add_css_class("greyb4rt-dev-toggle");
             b.set_tooltip_text(Some(tip));
             chips.append(&b);
             b
@@ -266,7 +266,7 @@ impl Chat {
         )));
         l.set_wrap(true);
         l.set_xalign(0.0);
-        l.add_css_class("greybart-dev-sub");
+        l.add_css_class("greyb4rt-dev-sub");
         self.transcript.append(&l);
     }
 
@@ -356,7 +356,7 @@ impl Chat {
             c.send.set_icon_name("go-up-symbolic");
             if let Some(e) = error {
                 answer.set_text(&trf("Error: {}", &[&e]));
-                answer.add_css_class("greybart-warn");
+                answer.add_css_class("greyb4rt-warn");
                 c.history.borrow_mut().pop();
                 return;
             }
@@ -377,8 +377,8 @@ impl Chat {
         l.set_wrap_mode(gtk::pango::WrapMode::WordChar);
         l.set_xalign(0.0);
         l.set_selectable(true);
-        l.add_css_class("greybart-bubble");
-        l.add_css_class(&format!("greybart-bubble-{role}"));
+        l.add_css_class("greyb4rt-bubble");
+        l.add_css_class(&format!("greyb4rt-bubble-{role}"));
         self.transcript.append(&l);
         self.scroll_end();
         l
@@ -390,7 +390,7 @@ impl Chat {
             let one_line = !block.contains('\n');
             let row = gtk::Box::new(gtk::Orientation::Horizontal, 6);
             let code = gtk::Label::new(Some(&block));
-            code.add_css_class("greybart-code");
+            code.add_css_class("greyb4rt-code");
             code.set_xalign(0.0);
             code.set_hexpand(true);
             code.set_wrap(true);
@@ -432,16 +432,16 @@ pub fn command_dialog(win: &Rc<Window>) -> Option<gtk::Entry> {
     let term = win.current_terminal()?;
     let entry = gtk::Entry::new();
     entry.set_placeholder_text(Some(tr("Describe what you want, e.g. “find files over 100 MB here”")));
-    entry.add_css_class("greybart-palette-entry");
+    entry.add_css_class("greyb4rt-palette-entry");
     let status = gtk::Label::new(Some(&match super::active() {
         Some((e, m)) => format!("{} · {m}", e.name),
         None => tr("No model selected: open the DEV panel → Local AI").to_string(),
     }));
     status.set_xalign(0.0);
     status.set_wrap(true);
-    status.add_css_class("greybart-dev-sub");
+    status.add_css_class("greyb4rt-dev-sub");
     let result = gtk::Label::new(None);
-    result.add_css_class("greybart-code");
+    result.add_css_class("greyb4rt-code");
     result.set_xalign(0.0);
     result.set_wrap(true);
     result.set_selectable(true);
@@ -449,7 +449,7 @@ pub fn command_dialog(win: &Rc<Window>) -> Option<gtk::Entry> {
     let note = gtk::Label::new(Some(tr("The command is typed at your prompt. Review it, then press Enter yourself.")));
     note.set_wrap(true);
     note.set_xalign(0.0);
-    note.add_css_class("greybart-dev-sub");
+    note.add_css_class("greyb4rt-dev-sub");
     let content = gtk::Box::new(gtk::Orientation::Vertical, 10);
     content.set_margin_top(14);
     content.set_margin_bottom(14);
@@ -460,7 +460,7 @@ pub fn command_dialog(win: &Rc<Window>) -> Option<gtk::Entry> {
     content.append(&result);
     content.append(&note);
     let dialog = adw::Dialog::builder().content_width(560).child(&content).build();
-    dialog.add_css_class("greybart-palette");
+    dialog.add_css_class("greyb4rt-palette");
 
     let d = dialog.downgrade();
     let tw = term.downgrade();

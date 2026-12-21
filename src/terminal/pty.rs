@@ -166,9 +166,9 @@ impl Session {
         let mut env = opts.env;
         env.insert("TERM".into(), "xterm-256color".into());
         env.insert("COLORTERM".into(), "truecolor".into());
-        env.insert("TERM_PROGRAM".into(), "greybart".into());
+        env.insert("TERM_PROGRAM".into(), "greyb4rt".into());
         env.insert("TERM_PROGRAM_VERSION".into(), env!("CARGO_PKG_VERSION").into());
-        env.insert("GREYBART".into(), "1".into());
+        env.insert("GREYB4RT".into(), "1".into());
         let tty_opts = tty::Options {
             shell: Some(tty::Shell::new(opts.shell, opts.args)),
             working_directory: opts.working_directory,
@@ -184,13 +184,13 @@ impl Session {
         let writer_file = pty.file().try_clone()?;
 
         std::thread::Builder::new()
-            .name("greybart-pty-write".into())
+            .name("greyb4rt-pty-write".into())
             .spawn(move || writer_loop(writer_file, wrx))?;
 
         let shared_r = shared.clone();
         let replies = wtx.clone();
         std::thread::Builder::new()
-            .name("greybart-pty-read".into())
+            .name("greyb4rt-pty-read".into())
             .spawn(move || reader_loop(reader, shared_r, tx, replies))?;
 
         Ok(Self { shared, pty, writer: wtx, rx })

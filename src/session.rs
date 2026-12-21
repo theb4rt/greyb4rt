@@ -45,7 +45,7 @@ thread_local! {
 }
 
 fn path() -> Option<PathBuf> {
-    dirs::state_dir().map(|d| d.join("greybart").join("session.toml"))
+    dirs::state_dir().map(|d| d.join("greyb4rt").join("session.toml"))
 }
 
 /// Strip the profile prefix tab titles carry ("󰚩 Work · ~/x" → "~/x").

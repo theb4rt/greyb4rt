@@ -19,13 +19,13 @@ use crate::window::Window;
 fn section_title(text: &str) -> gtk::Label {
     let l = gtk::Label::new(Some(&text.to_uppercase()));
     l.set_xalign(0.0);
-    l.add_css_class("greybart-cc-section");
+    l.add_css_class("greyb4rt-cc-section");
     l
 }
 
 fn tile(icon: &str, label: &str, win: &Rc<Window>, pop: &gtk::Popover, action: Action) -> gtk::Button {
     let b = gtk::Button::new();
-    b.add_css_class("greybart-tile");
+    b.add_css_class("greyb4rt-tile");
     let content = gtk::Box::new(gtk::Orientation::Vertical, 6);
     let img = gtk::Image::from_icon_name(icon);
     img.set_pixel_size(20);
@@ -102,7 +102,7 @@ fn theme_gallery(pop: &gtk::Popover) -> gtk::FlowBox {
     let current = state().theme.borrow().name.clone();
     for t in theme::all_themes() {
         let card = gtk::Button::new();
-        card.add_css_class("greybart-theme-card");
+        card.add_css_class("greyb4rt-theme-card");
         if t.name == current {
             card.add_css_class("selected");
         }
@@ -138,7 +138,7 @@ fn theme_gallery(pop: &gtk::Popover) -> gtk::FlowBox {
 /// Build the popover content. Called on every open.
 pub fn build(win: &Rc<Window>) -> gtk::Popover {
     let pop = gtk::Popover::new();
-    pop.add_css_class("greybart-cc");
+    pop.add_css_class("greyb4rt-cc");
     pop.set_has_arrow(false);
 
     let root = gtk::Box::new(gtk::Orientation::Vertical, 10);
@@ -152,7 +152,7 @@ pub fn build(win: &Rc<Window>) -> gtk::Popover {
     let head = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     let brand = gtk::Box::new(gtk::Orientation::Vertical, 0);
     let title = gtk::Label::new(Some("GR3YB4RT"));
-    title.add_css_class("greybart-cc-brand");
+    title.add_css_class("greyb4rt-cc-brand");
     title.set_xalign(0.0);
     let sub = gtk::Label::new(Some(&format!("v{} · {}", env!("CARGO_PKG_VERSION"), state().theme.borrow().name)));
     sub.add_css_class("caption");
@@ -216,7 +216,7 @@ pub fn build(win: &Rc<Window>) -> gtk::Popover {
     root.append(&section_title(tr("Appearance")));
     let st = state();
     let card = gtk::Box::new(gtk::Orientation::Vertical, 10);
-    card.add_css_class("greybart-cc-card");
+    card.add_css_class("greyb4rt-cc-card");
 
     let row = gtk::Box::new(gtk::Orientation::Horizontal, 8);
     let l = gtk::Label::new(Some(tr("Transparency")));
@@ -314,7 +314,7 @@ pub fn build(win: &Rc<Window>) -> gtk::Popover {
     let mk = |icon: &str, tip: &str, action: Action| {
         let b = gtk::Button::from_icon_name(icon);
         b.set_tooltip_text(Some(tip));
-        b.add_css_class("greybart-cc-foot");
+        b.add_css_class("greyb4rt-cc-foot");
         let w = Rc::downgrade(win);
         let p = pop.downgrade();
         b.connect_clicked(move |_| {

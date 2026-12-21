@@ -286,8 +286,8 @@ pub fn page(win: &Rc<Window>) -> gtk::Widget {
 
 fn agent_row(a: &Agent) -> gtk::Widget {
     let btn = gtk::Button::new();
-    btn.add_css_class("greybart-dev-card");
-    btn.add_css_class("greybart-agent");
+    btn.add_css_class("greyb4rt-dev-card");
+    btn.add_css_class("greyb4rt-agent");
     let row = gtk::Box::new(gtk::Orientation::Horizontal, 10);
     let indicator: gtk::Widget = match a.state {
         AgentState::Working => {
@@ -297,12 +297,12 @@ fn agent_row(a: &Agent) -> gtk::Widget {
         }
         AgentState::NeedsYou => {
             let l = gtk::Label::new(Some("●"));
-            l.add_css_class("greybart-agent-needs");
+            l.add_css_class("greyb4rt-agent-needs");
             l.upcast()
         }
         AgentState::Idle => {
             let l = gtk::Label::new(Some("○"));
-            l.add_css_class("greybart-dev-sub");
+            l.add_css_class("greyb4rt-dev-sub");
             l.upcast()
         }
     };
@@ -316,7 +316,7 @@ fn agent_row(a: &Agent) -> gtk::Widget {
     titles.set_hexpand(true);
     let title = gtk::Label::new(Some(&a.label()));
     title.set_xalign(0.0);
-    title.add_css_class("greybart-dev-title");
+    title.add_css_class("greyb4rt-dev-title");
     if let Some(c) = color {
         title.set_markup(&format!(
             "<span foreground=\"{c}\">●</span> {}",
@@ -342,7 +342,7 @@ fn agent_row(a: &Agent) -> gtk::Widget {
     let subtitle = gtk::Label::new(Some(&sub));
     subtitle.set_xalign(0.0);
     subtitle.set_wrap(true);
-    subtitle.add_css_class("greybart-dev-sub");
+    subtitle.add_css_class("greyb4rt-dev-sub");
     titles.append(&title);
     titles.append(&subtitle);
     row.append(&indicator);

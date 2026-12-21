@@ -248,11 +248,11 @@ pub fn show_entries(win: &Rc<Window>, entries: Vec<Entry>, placeholder: &str) {
 
     let search = gtk::SearchEntry::new();
     search.set_placeholder_text(Some(placeholder));
-    search.add_css_class("greybart-palette-entry");
+    search.add_css_class("greyb4rt-palette-entry");
     search.set_hexpand(true);
 
     let list = gtk::ListBox::new();
-    list.add_css_class("greybart-palette-list");
+    list.add_css_class("greyb4rt-palette-list");
     list.set_selection_mode(gtk::SelectionMode::Browse);
     list.set_activate_on_single_click(true);
 
@@ -280,7 +280,7 @@ pub fn show_entries(win: &Rc<Window>, entries: Vec<Entry>, placeholder: &str) {
     content.append(&scroller);
 
     let dialog = adw::Dialog::builder().content_width(560).child(&content).build();
-    dialog.add_css_class("greybart-palette");
+    dialog.add_css_class("greyb4rt-palette");
 
     // Rows currently shown, mapped to entry indices.
     let shown: Rc<std::cell::RefCell<Vec<usize>>> = Rc::default();

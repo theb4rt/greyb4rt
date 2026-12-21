@@ -207,7 +207,7 @@ pub fn page(win: &Rc<Window>) -> gtk::Widget {
     });
 
     let add = gtk::Button::with_label(tr("New profile"));
-    add.add_css_class("greybart-dev-action");
+    add.add_css_class("greyb4rt-dev-action");
     let w = Rc::downgrade(win);
     add.connect_clicked(move |_| {
         if let Some(w) = w.upgrade() {
@@ -215,7 +215,7 @@ pub fn page(win: &Rc<Window>) -> gtk::Widget {
         }
     });
     let redetect = gtk::Button::with_label(tr("Detect"));
-    redetect.add_css_class("greybart-dev-action");
+    redetect.add_css_class("greyb4rt-dev-action");
     redetect.set_tooltip_text(Some(tr("Add profiles found on this machine")));
     let w = Rc::downgrade(win);
     redetect.connect_clicked(move |_| {
@@ -246,7 +246,7 @@ pub fn page(win: &Rc<Window>) -> gtk::Widget {
 
 fn card(win: &Rc<Window>, p: &Profile) -> gtk::Widget {
     let card = gtk::Box::new(gtk::Orientation::Vertical, 6);
-    card.add_css_class("greybart-dev-card");
+    card.add_css_class("greyb4rt-dev-card");
 
     let head = gtk::Box::new(gtk::Orientation::Horizontal, 10);
     let dot = gtk::DrawingArea::new();
@@ -263,7 +263,7 @@ fn card(win: &Rc<Window>, p: &Profile) -> gtk::Widget {
     titles.set_hexpand(true);
     let name = gtk::Label::new(Some(&p.name));
     name.set_xalign(0.0);
-    name.add_css_class("greybart-dev-title");
+    name.add_css_class("greyb4rt-dev-title");
     let mut sub = if p.command.is_empty() { tr("shell").to_string() } else { p.command.clone() };
     if let Some(dir) = p.env.get("CLAUDE_CONFIG_DIR") {
         sub.push_str(&format!("  ·  {dir}"));
@@ -271,7 +271,7 @@ fn card(win: &Rc<Window>, p: &Profile) -> gtk::Widget {
     let subtitle = gtk::Label::new(Some(&sub));
     subtitle.set_xalign(0.0);
     subtitle.set_ellipsize(gtk::pango::EllipsizeMode::End);
-    subtitle.add_css_class("greybart-dev-sub");
+    subtitle.add_css_class("greyb4rt-dev-sub");
     titles.append(&name);
     titles.append(&subtitle);
     let edit = gtk::Button::from_icon_name("document-edit-symbolic");
@@ -298,7 +298,7 @@ fn card(win: &Rc<Window>, p: &Profile) -> gtk::Widget {
         let b = gtk::Button::new();
         let content = adw::ButtonContent::builder().icon_name(icon).label(label).build();
         b.set_child(Some(&content));
-        b.add_css_class("greybart-dev-chip");
+        b.add_css_class("greyb4rt-dev-chip");
         let w = Rc::downgrade(win);
         let pn = p.name.clone();
         b.connect_clicked(move |_| {
@@ -472,7 +472,7 @@ mod tests {
 
     #[test]
     fn detects_claude_accounts() {
-        let home = std::env::temp_dir().join(format!("greybart-test-home-{}", std::process::id()));
+        let home = std::env::temp_dir().join(format!("greyb4rt-test-home-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&home);
         std::fs::create_dir_all(home.join(".claude")).unwrap();
         std::fs::create_dir_all(home.join(".claude-work/projects")).unwrap();

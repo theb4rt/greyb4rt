@@ -29,7 +29,7 @@ Or build from a clone:
 git clone https://github.com/theb4rt/greyb4rt
 cd greyb4rt
 cargo build --release
-./target/release/greybart
+./target/release/greyb4rt
 ```
 
 On Arch Linux you can build and install the package with the included `PKGBUILD`:
@@ -39,7 +39,7 @@ makepkg -si
 ```
 
 The package installs the binary, the `.desktop` entry, the icons, the license and an
-example config at `/usr/share/doc/greybart/config.example.toml`.
+example config at `/usr/share/doc/greyb4rt/config.example.toml`.
 
 The `ttf-jetbrains-mono-nerd` font is recommended (it is the default font).
 
@@ -48,7 +48,7 @@ The `ttf-jetbrains-mono-nerd` font is recommended (it is the default font).
 The config file lives at:
 
 ```
-~/.config/greybart/config.toml
+~/.config/greyb4rt/config.toml
 ```
 
 It is created automatically on first launch.
@@ -67,13 +67,13 @@ Bundled themes:
 - **Ghost Ice**
 - **Amber CRT**
 
-You can create your own themes as TOML files in `~/.config/greybart/themes/`. Available
+You can create your own themes as TOML files in `~/.config/greyb4rt/themes/`. Available
 fields: `name`, `background`, `foreground`, `palette` (16 colors), `cursor`,
 `cursor_text`, `selection_background`, `selection_foreground`, `bold`, `titlebar`,
 `accent`, `split_divider`, `search_background`, `search_foreground`,
 `search_selected_background`, `search_selected_foreground`.
 
-Example (`~/.config/greybart/themes/my-theme.toml`):
+Example (`~/.config/greyb4rt/themes/my-theme.toml`):
 
 ```toml
 name = "My Theme"
@@ -133,11 +133,11 @@ A right-hand side panel (the neon `</>` button next to the hat) with four tabs:
   - Code blocks in answers have a button to type them at the prompt.
 - **Projects**: git repos under `~/Projects` with their branch. Click to open the project; the ▶ button opens a profile (e.g. Claude) right there. **Save this tab as workspace** remembers splits, folders, profiles and commands; opening the project restores the layout (`ctrl+alt+o`).
 
-Everything is stored in `~/.config/greybart/dev.toml` (commented example in `data/dev.example.toml`). It reloads live, and if it has a syntax error GR3YB4RT tells you and **does not overwrite it**.
+Everything is stored in `~/.config/greyb4rt/dev.toml` (commented example in `data/dev.example.toml`). It reloads live, and if it has a syntax error GR3YB4RT tells you and **does not overwrite it**.
 
 ## Modern terminal
 
-- **Session**: when you reopen GR3YB4RT, last time's windows, tabs, splits, folders and profiles come back. Commands are **not** re-run (neither Claude nor watchers): each pane opens its shell in its folder. Turn it off in Settings or with `restore_session = false`. Stored in `~/.local/state/greybart/session.toml`.
+- **Session**: when you reopen GR3YB4RT, last time's windows, tabs, splits, folders and profiles come back. Commands are **not** re-run (neither Claude nor watchers): each pane opens its shell in its folder. Turn it off in Settings or with `restore_session = false`. Stored in `~/.local/state/greyb4rt/session.toml`.
 - **Reopen closed tab** (`ctrl+alt+z`): brings back the last 10 with their layout.
 - **Drag and drop**: drop files on the terminal and their paths are pasted (quoted when needed).
 - **Scrollbar**: thin overlay, visible while scrolling or on hover (`scrollbar = "never"` hides it).
@@ -216,8 +216,8 @@ similar to Ghostty's. Use `"unbind"` to disable a shortcut.
 GNOME on Wayland does not implement layer-shell, so GR3YB4RT cannot force the position of
 the quick terminal window from outside the app. Options:
 
-- Create a custom shortcut in GNOME Settings that runs `greybart --quick`.
-- Or run `greybart --install-quick-shortcut`, which registers ``Ctrl+` `` as a shortcut in
+- Create a custom shortcut in GNOME Settings that runs `greyb4rt --quick`.
+- Or run `greyb4rt --install-quick-shortcut`, which registers ``Ctrl+` `` as a shortcut in
   GNOME Settings.
 
 ## zsh integration
@@ -246,12 +246,12 @@ This sets the `GSK_RENDERER` variable. If you notice lag or tearing on NVIDIA, t
 
 GNOME/Mutter offers no blur protocol for applications. For a blurred background use the
 **Blur my Shell** extension and its application blur option, adding the app-id
-`dev.b4rt.Greybart`.
+`dev.b4rt.Greyb4rt`.
 
 ## Command line
 
 ```
-greybart [-e cmd args...] [--working-directory DIR] [--quick] [--install-quick-shortcut] [--version] [--help]
+greyb4rt [-e cmd args...] [--working-directory DIR] [--quick] [--install-quick-shortcut] [--version] [--help]
 ```
 
 | Option | Description |

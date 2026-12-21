@@ -1,5 +1,5 @@
 //! Color themes: built-in hacker themes plus user themes from
-//! `~/.config/greybart/themes/*.toml`.
+//! `~/.config/greyb4rt/themes/*.toml`.
 
 use anyhow::{Context, Result, bail};
 use serde::Deserialize;

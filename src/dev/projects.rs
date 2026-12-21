@@ -223,9 +223,9 @@ pub fn page(win: &Rc<Window>) -> gtk::Widget {
     let roots = gtk::Label::new(None);
     roots.set_xalign(0.0);
     roots.set_wrap(true);
-    roots.add_css_class("greybart-dev-sub");
+    roots.add_css_class("greyb4rt-dev-sub");
     let save = gtk::Button::with_label(tr("Save this tab as workspace"));
-    save.add_css_class("greybart-dev-action");
+    save.add_css_class("greyb4rt-dev-action");
     save.set_tooltip_text(Some(tr("Remembers the splits, folders, profiles and commands of the current tab")));
 
     root.append(&search);
@@ -287,8 +287,8 @@ pub fn page(win: &Rc<Window>) -> gtk::Widget {
 
 fn project_row(win: &Rc<Window>, p: &Project) -> gtk::Widget {
     let row = gtk::Box::new(gtk::Orientation::Horizontal, 4);
-    row.add_css_class("greybart-dev-card");
-    row.add_css_class("greybart-project");
+    row.add_css_class("greyb4rt-dev-card");
+    row.add_css_class("greyb4rt-project");
     let open = gtk::Button::new();
     open.add_css_class("flat");
     open.set_hexpand(true);
@@ -296,7 +296,7 @@ fn project_row(win: &Rc<Window>, p: &Project) -> gtk::Widget {
     let has_ws = workspace_for(&p.path).is_some();
     let title = gtk::Label::new(Some(&format!("{}{}", p.name, if has_ws { "  \u{f0db}" } else { "" })));
     title.set_xalign(0.0);
-    title.add_css_class("greybart-dev-title");
+    title.add_css_class("greyb4rt-dev-title");
     let sub = gtk::Label::new(Some(&format!(
         "{}{}",
         p.branch.as_deref().map(|b| format!("\u{e725} {b}  ·  ")).unwrap_or_default(),
@@ -304,7 +304,7 @@ fn project_row(win: &Rc<Window>, p: &Project) -> gtk::Widget {
     )));
     sub.set_xalign(0.0);
     sub.set_ellipsize(gtk::pango::EllipsizeMode::Middle);
-    sub.add_css_class("greybart-dev-sub");
+    sub.add_css_class("greyb4rt-dev-sub");
     titles.append(&title);
     titles.append(&sub);
     open.set_child(Some(&titles));
@@ -354,7 +354,7 @@ mod tests {
 
     #[test]
     fn scans_repos_and_branches() {
-        let root = std::env::temp_dir().join(format!("greybart-projects-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("greyb4rt-projects-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let a = root.join("work/api");
         std::fs::create_dir_all(a.join(".git")).unwrap();

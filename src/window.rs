@@ -67,7 +67,7 @@ impl Window {
 
     fn build(app: &adw::Application, quick: bool) -> Rc<Self> {
         let win = adw::ApplicationWindow::new(app);
-        win.add_css_class("greybart");
+        win.add_css_class("greyb4rt");
         win.set_title(Some("GR3YB4RT"));
         win.set_icon_name(Some(crate::APP_ID));
 
@@ -76,20 +76,20 @@ impl Window {
         let tab_bar = adw::TabBar::new();
         tab_bar.set_view(Some(&tab_view));
         tab_bar.set_autohide(true);
-        tab_bar.add_css_class("greybart-chrome");
+        tab_bar.add_css_class("greyb4rt-chrome");
 
         let title = adw::WindowTitle::new("GR3YB4RT", "");
         let header = adw::HeaderBar::new();
-        header.add_css_class("greybart-chrome");
+        header.add_css_class("greyb4rt-chrome");
 
         // Center: a clickable "command pill" showing title + cwd. Opens the palette.
         let pill = gtk::Button::new();
-        pill.add_css_class("greybart-command-pill");
+        pill.add_css_class("greyb4rt-command-pill");
         let pill_box = gtk::Box::new(gtk::Orientation::Horizontal, 8);
         let bolt = gtk::Label::new(Some("\u{f0e7}"));
-        bolt.add_css_class("greybart-pill-glyph");
+        bolt.add_css_class("greyb4rt-pill-glyph");
         let kbd = gtk::Label::new(Some("ctrl ⇧ space"));
-        kbd.add_css_class("greybart-pill-kbd");
+        kbd.add_css_class("greyb4rt-pill-kbd");
         pill_box.append(&bolt);
         pill_box.append(&title);
         pill_box.append(&kbd);
@@ -97,7 +97,7 @@ impl Window {
         header.set_title_widget(Some(&pill));
 
         let new_tab_btn = gtk::Button::from_icon_name("tab-new-symbolic");
-        new_tab_btn.add_css_class("greybart-header-btn");
+        new_tab_btn.add_css_class("greyb4rt-header-btn");
         new_tab_btn.set_action_name(Some("win.new-tab"));
         header.pack_start(&new_tab_btn);
 
@@ -105,20 +105,20 @@ impl Window {
         let cc_btn = gtk::MenuButton::new();
         let logo = gtk::Image::new();
         logo.set_pixel_size(24);
-        logo.add_css_class("greybart-logo");
+        logo.add_css_class("greyb4rt-logo");
         if let Some(t) = crate::logo::header_texture() {
             logo.set_paintable(Some(&t));
         }
         cc_btn.set_child(Some(&logo));
-        cc_btn.add_css_class("greybart-cc-button");
+        cc_btn.add_css_class("greyb4rt-cc-button");
         header.pack_end(&cc_btn);
 
         // DEV panel toggle, neon monogram style.
         let dev_btn = gtk::ToggleButton::new();
         let dev_label = gtk::Label::new(Some("</>"));
-        dev_label.add_css_class("greybart-monogram");
+        dev_label.add_css_class("greyb4rt-monogram");
         dev_btn.set_child(Some(&dev_label));
-        dev_btn.add_css_class("greybart-dev-button");
+        dev_btn.add_css_class("greyb4rt-dev-button");
         header.pack_end(&dev_btn);
 
         let dev_split = adw::OverlaySplitView::new();

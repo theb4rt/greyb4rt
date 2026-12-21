@@ -1,4 +1,4 @@
-//! `~/.config/greybart/config.toml`. Defaults mirror b4rt's Ghostty setup.
+//! `~/.config/greyb4rt/config.toml`. Defaults mirror b4rt's Ghostty setup.
 
 use std::collections::BTreeMap;
 use std::path::PathBuf;
@@ -124,7 +124,7 @@ pub fn mark_self_write() {
 }
 
 pub fn config_dir() -> Option<PathBuf> {
-    dirs::config_dir().map(|d| d.join("greybart"))
+    dirs::config_dir().map(|d| d.join("greyb4rt"))
 }
 
 pub fn config_path() -> Option<PathBuf> {

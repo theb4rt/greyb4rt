@@ -111,7 +111,7 @@ impl DevPanel {
         switcher.set_policy(adw::ViewSwitcherPolicy::Narrow);
 
         let brand = gtk::Label::new(Some("</> DEV"));
-        brand.add_css_class("greybart-dev-brand");
+        brand.add_css_class("greyb4rt-dev-brand");
         brand.set_xalign(0.0);
         brand.set_hexpand(true);
         let close = gtk::Button::from_icon_name("window-close-symbolic");
@@ -131,7 +131,7 @@ impl DevPanel {
         head.append(&close);
 
         let root = gtk::Box::new(gtk::Orientation::Vertical, 8);
-        root.add_css_class("greybart-dev");
+        root.add_css_class("greyb4rt-dev");
         root.append(&head);
         // dev.toml syntax error: say so, and that nothing will be overwritten.
         let banner = adw::Banner::new("");
@@ -153,7 +153,7 @@ impl DevPanel {
         root.append(&banner);
         root.append(&switcher);
         root.append(&stack);
-        if let Ok(p) = std::env::var("GREYBART_DEBUG_DEV_PAGE") {
+        if let Ok(p) = std::env::var("GREYB4RT_DEBUG_DEV_PAGE") {
             stack.set_visible_child_name(&p);
         }
         Rc::new(Self { root, stack, chat })

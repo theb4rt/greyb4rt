@@ -247,7 +247,7 @@ pub const DEFAULTS: &[(&str, &str)] = &[
     ("ctrl+shift+m", "toggle_maximize"),
     ("ctrl+shift+h", "toggle_window_decorations"),
     ("ctrl+shift+w", "new_window"),
-    // Quick terminal (in-app; GNOME global shortcut runs `greybart --quick`)
+    // Quick terminal (in-app; GNOME global shortcut runs `greyb4rt --quick`)
     ("ctrl+backquote", "toggle_quick_terminal"),
     // Tabs
     ("ctrl+t", "new_tab"),
