@@ -3,6 +3,10 @@
 A terminal emulator written in Rust, with a hacker look and built for the modern Linux
 desktop.
 
+<p align="center">
+  <img src="docs/screenshots/themes/violet-void.png" alt="GR3YB4RT with the Violet Void theme and a Powerlevel10k prompt" width="900">
+</p>
+
 ## What is GR3YB4RT
 
 - **Rust + GTK4 / libadwaita**: native GNOME interface.
@@ -67,6 +71,10 @@ Bundled themes:
 - **Ghost Ice**
 - **Amber CRT**
 
+| Violet Void | Matrix |
+|---|---|
+| <img src="docs/screenshots/themes/violet-void.png" alt="Violet Void theme" width="420"> | <img src="docs/screenshots/themes/matrix.png" alt="Matrix theme" width="420"> |
+
 You can create your own themes as TOML files in `~/.config/greyb4rt/themes/`. Available
 fields: `name`, `background`, `foreground`, `palette` (16 colors), `cursor`,
 `cursor_text`, `selection_background`, `selection_foreground`, `bold`, `titlebar`,
@@ -120,9 +128,17 @@ logo_system_icon = false
 - **Control Center** (the **grey hat** button at the top right, or `ctrl+alt+space`): quick-action tiles, EN/ES switch, transparency, opacity slider, font size and a theme gallery with previews.
 - **Settings** (`ctrl+,`): General (language, shell, integration, notifications), Appearance (theme, logo, monospace font, opacity, padding, cursor), Behavior (mouse, clipboard, scrolling), Advanced (GPU renderer, quick terminal, config file) and the Shortcuts list. Every change is saved to `config.toml`.
 
+| Control Center | Settings |
+|---|---|
+| <img src="docs/screenshots/control-center.png" alt="Control Center with quick actions, appearance options and theme gallery" width="300"> | <img src="docs/screenshots/settings.png" alt="Settings window, General page" width="520"> |
+
 ## DEV mode (ctrl+shift+l)
 
 A right-hand side panel (the neon `</>` button next to the hat) with four tabs:
+
+| Profiles | Local AI |
+|---|---|
+| <img src="docs/screenshots/dev-profiles.png" alt="DEV panel, Profiles tab with Shell, Claude and Codex profiles" width="420"> | <img src="docs/screenshots/dev-local-ai.png" alt="DEV panel, Local AI tab with Ollama, LM Studio and llama.cpp engines" width="420"> |
 
 - **Profiles**: command + environment variables + color. On first launch it detects your Claude accounts (`~/.claude` → *Claude · Personal*, each `~/.claude-*` → *Claude · <name>* with its `CLAUDE_CONFIG_DIR`) and Codex/Gemini/Aider/OpenCode if installed. Every pane opened with a profile gets a bar in its color and its name on the tab, so accounts never get mixed up. Opens in a new tab, to the right or below, in the current folder. `ctrl+alt+p` opens the quick picker.
 - **Agents**: detects Claude/Codex/… running in any pane (even in background tabs) and shows whether it is *working* (spinner on the tab) or *needs you* (star + GNOME notification when it finishes its turn or asks for permission via bell / OSC 9 / OSC 777). Clicking the notification takes you to that pane.
