@@ -32,20 +32,20 @@ use crate::window::Window;
 pub const APP_ID: &str = "dev.b4rt.Greybart";
 
 const HELP: &str = "\
-GR3YB4RT — terminal hacker en Rust
+GR3YB4RT — a hacker terminal written in Rust
 
-Uso: greybart [opciones] [-e comando args...]
+Usage: greybart [options] [-e command args...]
 
-  -e, --command CMD...         Ejecuta CMD en lugar del shell (resto de argumentos)
-  -d, --working-directory DIR  Directorio inicial
-      --quick                  Muestra/oculta la quick terminal
-      --install-quick-shortcut [ATAJO]
-                               Registra en GNOME un atajo global (por defecto <Control>grave)
-                               que ejecuta `greybart --quick`
-  -v, --version                Muestra la versión
-  -h, --help                   Muestra esta ayuda
+  -e, --command CMD...         Run CMD instead of the shell (takes the remaining arguments)
+  -d, --working-directory DIR  Starting directory
+      --quick                  Show/hide the quick terminal
+      --install-quick-shortcut [SHORTCUT]
+                               Register a global GNOME shortcut (default <Control>grave)
+                               that runs `greybart --quick`
+  -v, --version                Show the version
+  -h, --help                   Show this help
 
-Config: ~/.config/greybart/config.toml (se crea en el primer arranque)
+Config: ~/.config/greybart/config.toml (created on first launch)
 ";
 
 #[derive(Debug, Default, PartialEq)]
@@ -63,7 +63,7 @@ fn parse_args(args: &[String]) -> Result<Cli, String> {
             "--quick" => cli.quick = true,
             "-d" | "--working-directory" => {
                 i += 1;
-                let dir = args.get(i).ok_or("--working-directory necesita un directorio")?;
+                let dir = args.get(i).ok_or("--working-directory needs a directory")?;
                 cli.working_directory = Some(PathBuf::from(dir));
             }
             s if s.starts_with("--working-directory=") => {
@@ -72,12 +72,12 @@ fn parse_args(args: &[String]) -> Result<Cli, String> {
             "-e" | "--command" => {
                 let rest: Vec<String> = args[i + 1..].to_vec();
                 if rest.is_empty() {
-                    return Err("-e necesita un comando".into());
+                    return Err("-e needs a command".into());
                 }
                 cli.command = Some(rest);
                 break;
             }
-            other => return Err(format!("opción desconocida: {other} (usa --help)")),
+            other => return Err(format!("unknown option: {other} (see --help)")),
         }
         i += 1;
     }

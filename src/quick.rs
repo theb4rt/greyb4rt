@@ -63,6 +63,6 @@ pub fn install_gnome_shortcut(binding: &str) -> Result<()> {
     custom.set_string("command", &command)?;
     custom.set_string("binding", binding)?;
     gio::Settings::sync();
-    println!("Atajo instalado: {binding} → {command}");
+    println!("Shortcut installed: {binding} → {command}");
     Ok(())
 }
